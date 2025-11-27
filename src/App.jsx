@@ -41,7 +41,7 @@ export default function App() {
     return enhancedRecord;
   };
 
-  // Load statistics saat aplikasi pertama kali dibuka
+
   useEffect(() => {
     if (!user) {
       setLoanHistory([]);
@@ -108,11 +108,10 @@ export default function App() {
 
   return (
     <div className="app">
-      {/* Header */}
       <header className="header">
         <div className="header-content">
           <div className="logo">
-            <span className="logo-icon">📚</span>
+            <span className="logo-icon"></span>
             <div>
               <h1>E-Library UNKLAB</h1>
               <p>Sistem Manajemen Perpustakaan Digital</p>
@@ -121,8 +120,8 @@ export default function App() {
           <div className="header-actions">
             <div className="header-stats">
               <div className="stat-item">
-                <span className="stat-number">{stats.totalBooks}</span>
-                <span className="stat-label">Buku</span>
+                <span className="stat-number"></span>
+                <span className="stat-label"></span>
               </div>
               <div className="stat-item">
                 <span className="stat-number">{stats.totalLoans}</span>
@@ -302,20 +301,34 @@ export default function App() {
         </div>
       </footer>
 
-      {/* Inline Styles untuk Layout Komponen */}
+
       <style>{`
+        /* 1. IMPORT FONT POPPINS */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
         .app {
           display: flex;
           flex-direction: column;
           min-height: 100vh;
           background: #f5f6fa;
+          /* 2. TERAPKAN FONT SECARA GLOBAL */
+          font-family: 'Poppins', sans-serif;
         }
 
-        .header {
-          background: #ffffff;
-          color: #1f2a37;
-          padding: 1.75rem 0;
-          border-bottom: 1px solid #e2e6ef;
+        /* Pastikan elemen form juga mengikuti font baru */
+        button, input, textarea, select {
+            font-family: 'Poppins', sans-serif;
+        }
+
+      .header {
+          background-image: 
+              linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+              url('https://images.pexels.com/photos/2908984/pexels-photo-2908984.jpeg');
+          background-size: cover;
+          background-position: center;
+          background-repeat: no-repeat;
+          color: white;
+}
         }
 
         .header-content {
@@ -351,7 +364,7 @@ export default function App() {
 
         .logo p {
           margin: 0.2rem 0 0 0;
-          color: #5b6472;
+          color: #fffdfdff;
           font-size: 0.95rem;
         }
 
@@ -371,15 +384,16 @@ export default function App() {
         .stat-number {
           font-size: 1.35rem;
           font-weight: 600;
+          color: #ffffff
         }
 
         .stat-label {
           font-size: 0.85rem;
-          color: #808694;
+          color: #ffffffff;
         }
 
         .user-pill {
-          background: #f2f4f8;
+          background: #200505ff;
           padding: 0.75rem 1.25rem;
           border-radius: 14px;
           min-width: 200px;
@@ -387,7 +401,7 @@ export default function App() {
 
         .logout-btn {
           border: none;
-          background: #1f2a37;
+          background: #371f1fff;
           color: #fff;
           padding: 0.65rem 1.6rem;
           border-radius: 999px;
@@ -431,7 +445,7 @@ export default function App() {
 
         .nav-btn:hover {
           background: #f3f5f9;
-          color: #1f2a37;
+          color: #371f1fff;
         }
 
         .nav-btn.active {
@@ -513,7 +527,7 @@ export default function App() {
         }
 
         .footer-links a {
-          color: #1f2a37;
+          color: #371f1fff;
           text-decoration: none;
           font-weight: 500;
         }

@@ -2,14 +2,14 @@
 export const API_BASE_URL = "https://jsonplaceholder.typicode.com";
 export const API_KEY = "demo-key-2024";
 
-// API Endpoints
+
 export const API_ENDPOINTS = {
   BOOKS: "/posts",
   USERS: "/users",
   LOANS: "/comments",
 };
 
-// Fetch wrapper dengan error handling
+
 export const fetchAPI = async (endpoint, options = {}) => {
   try {
     const url = `${API_BASE_URL}${endpoint}`;

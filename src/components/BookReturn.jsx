@@ -9,17 +9,31 @@ export default function BookReturn({ ticket, onBackToBorrow = () => {} }) {
 
   if (!ticket) {
     return (
-      <div className="container">
+      <div className="container" style={{ fontFamily: "'Poppins', sans-serif" }}>
+        <style>
+          {`@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');`}
+        </style>
+
         <h1 className="title">🔄 Pengembalian Buku</h1>
         <p className="subtitle">
           Belum ada data peminjaman aktif. Mulai dari halaman peminjaman untuk
           menghitung denda pengembalian.
         </p>
         <div className="card">
-          <div className="info-box">
+          <div className="info-box" style={{ backgroundColor: "#EFEBE9", color: "#4E342E", padding: "15px", borderRadius: "8px" }}>
             Tekan tombol di bawah untuk kembali ke halaman peminjaman buku.
           </div>
-          <button className="btn btn-primary btn-block" onClick={onBackToBorrow}>
+          <button 
+            className="btn btn-primary btn-block" 
+            onClick={onBackToBorrow}
+            style={{ 
+                marginTop: "15px", 
+                backgroundColor: "#8D6E63", 
+                borderColor: "#8D6E63", 
+                color: "#fff",
+                fontFamily: "'Poppins', sans-serif" 
+            }}
+          >
             Ke Halaman Peminjaman
           </button>
         </div>
@@ -61,15 +75,20 @@ export default function BookReturn({ ticket, onBackToBorrow = () => {} }) {
   };
 
   return (
-    <div className="container">
+    <div className="container" style={{ fontFamily: "'Poppins', sans-serif" }}>
+      <style>
+        {`@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');`}
+      </style>
+
       <h1 className="title">🔄 Pengembalian Buku</h1>
       <p className="subtitle">
         Verifikasi pengembalian dan lihat estimasi denda secara otomatis.
       </p>
 
       <div className="card">
-        <h2>Detail Peminjaman</h2>
-        <div className="info-box">
+        <h2 style={{ color: "#556B2F" }}>Detail Peminjaman</h2>
+        
+        <div className="info-box" style={{ backgroundColor: "#EFEBE9", color: "#4E342E", padding: "15px", borderRadius: "8px", border: "1px solid #D7CCC8" }}>
           <p>Nama Peminjam: <strong>{ticket.borrowerName}</strong></p>
           <p>Email: <strong>{ticket.userEmail}</strong></p>
           <p>Buku: <strong>{ticket.bookTitle}</strong></p>
@@ -80,7 +99,7 @@ export default function BookReturn({ ticket, onBackToBorrow = () => {} }) {
           )}
         </div>
 
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit} style={{ marginTop: "20px" }}>
           <div className="form-group">
             <label>Tanggal Pengembalian Aktual</label>
             <input
@@ -88,18 +107,30 @@ export default function BookReturn({ ticket, onBackToBorrow = () => {} }) {
               value={actualReturnDate}
               onChange={(e) => setActualReturnDate(e.target.value)}
               required
+              style={{ fontFamily: "'Poppins', sans-serif" }} 
             />
           </div>
 
-          {error && <div className="alert alert-danger">{error}</div>}
+          {error && (
+            <div 
+                className="alert alert-danger" 
+                style={{ backgroundColor: "#D7CCC8", color: "#4E342E", borderColor: "#8D6E63" }} 
+            >
+                {error}
+            </div>
+          )}
 
-          <button type="submit" className="submit-btn">
+          <button 
+            type="submit" 
+            className="submit-btn"
+            style={{ backgroundColor: "#8D6E63", color: "white", border: "none", fontFamily: "'Poppins', sans-serif" }} 
+          >
             Proses Pengembalian
           </button>
         </form>
 
         {result && (
-          <div className="result mt-2">
+          <div className="result mt-2" style={{ backgroundColor: "#F1F8E9", color: "#33691E", padding: "15px", borderRadius: "8px", border: "1px solid #C5E1A5" }}>
             <p>
               Nama Peminjam: <strong>{ticket.borrowerName}</strong>
             </p>
@@ -116,10 +147,10 @@ export default function BookReturn({ ticket, onBackToBorrow = () => {} }) {
             </p>
             <p>
               Estimasi Denda:{" "}
-              <strong>Rp {result.fine.toLocaleString("id-ID")}</strong>
+              <strong style={{ fontSize: "1.2em", color: "#BF360C" }}>Rp {result.fine.toLocaleString("id-ID")}</strong>
             </p>
             {result.lateDays === 0 && (
-              <p className="mt-1">👍 Terima kasih, tidak ada denda karena pengembalian tepat waktu.</p>
+              <p className="mt-1" style={{ color: "#556B2F", fontWeight: "bold" }}>👍 Terima kasih, tidak ada denda karena pengembalian tepat waktu.</p>
             )}
           </div>
         )}
@@ -127,4 +158,3 @@ export default function BookReturn({ ticket, onBackToBorrow = () => {} }) {
     </div>
   );
 }
-

@@ -20,7 +20,6 @@ export default function Login({ onLogin }) {
     }
 
     setLoading(true);
-    // Simulasikan proses autentikasi singkat agar terasa lebih nyata
     setTimeout(() => {
       setLoading(false);
       onLogin({
@@ -34,7 +33,7 @@ export default function Login({ onLogin }) {
     <div className="login-wrapper">
       <div className="login-card">
         <div className="login-header">
-          <span className="login-logo">📚</span>
+          <span className="login-logo"></span>
           <div>
             <h1>E-Library UNKLAB</h1>
             <p>Silakan masuk untuk melanjutkan</p>
@@ -76,8 +75,8 @@ export default function Login({ onLogin }) {
         </form>
 
         <p className="login-helper">
-          Tips: gunakan email kampus aktif, sistem ini hanya simulasi sehingga
-          menerima kombinasi email dan password apa pun.
+          NOTE : karena sistem ini masih simulasi maka sistem akan
+          menerima kombinasi email dan password apa saja.
         </p>
       </div>
     </div>
